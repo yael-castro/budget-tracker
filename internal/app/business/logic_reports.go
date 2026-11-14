@@ -2,7 +2,7 @@ package business
 
 import "context"
 
-func NewReportLogic(fileRepo FileRepository, amountRepo AmountRepositoryV2) reportLogic {
+func NewReportLogic(fileRepo FileRepository, amountRepo AmountRepositoryV2) ReportLogic {
 	return reportLogic{
 		fileRepo:   fileRepo,
 		amountRepo: amountRepo,

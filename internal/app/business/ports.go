@@ -3,8 +3,8 @@ package business
 import "context"
 
 type (
-	ExpensesLogic interface {
-		GenerateBudgetSummary(context.Context) (BudgetSummary, error)
+	ReportLogic interface {
+		ReportExpense(ctx context.Context) error
 	}
 )
 
