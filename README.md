@@ -8,7 +8,7 @@ I need a way to track my financial habits to achive my financial goals.
 go install github.com/yael-castro/budget-tracker/cmd/budget-tracker@latest
 ```
 ### How to use
-1. Create the file `expenses.csv` 
+1. Create the file `general.csv` 
 ```text
 DATE,DESCRIPTION,AMOUNT,CATEGORY
 2026-10-1,MY MONTHLY GROCERIES,200,GROCERIES

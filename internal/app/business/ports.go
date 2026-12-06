@@ -3,8 +3,8 @@ package business
 import "context"
 
 type (
-	ExpensesLogic interface {
-		GenerateBudgetSummary(context.Context) (BudgetSummary, error)
+	ReportLogic interface {
+		ReportExpense(ctx context.Context) error
 	}
 )
 
@@ -16,7 +16,8 @@ type (
 
 	AmountRepositoryV2 interface {
 		GetBudget(context.Context) (Budget, error)
-		GetExpense(context.Context) (Expense, error)
+		GetExpenseFromDir(context.Context) (Expense, error)
+		GetExpenseFromFile(context.Context) (Expense, error)
 	}
 
 	FileRepository interface {
