@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"os"
 	"os/signal"
 	"syscall"
@@ -12,6 +13,10 @@ import (
 )
 
 func main() {
+	// Setting default logger
+	defaultLogger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	slog.SetDefault(defaultLogger)
+
 	// Building main context
 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
 	defer cancel()

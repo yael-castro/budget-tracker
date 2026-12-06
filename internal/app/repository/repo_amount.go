@@ -7,9 +7,19 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path"
+	"strings"
 
 	"github.com/yael-castro/budget-tracker/internal/app/business"
 	"github.com/yael-castro/budget-tracker/pkg/commavalue"
+)
+
+const (
+	_ = iota - 1
+	fDate
+	fDescription
+	fAmount
+	fCategory
 )
 
 func NewAmountRepositoryV2() business.AmountRepositoryV2 {
@@ -47,15 +57,47 @@ func (r repository) GetBudget(ctx context.Context) (business.Budget, error) {
 	return budget, nil
 }
 
-func (r repository) GetExpense(ctx context.Context) (expense business.Expense, err error) {
-	const (
-		_ = iota - 1
-		fDate
-		fDescription
-		fAmount
-		fCategory
-	)
+func (r repository) GetExpenseFromDir(ctx context.Context) (expense business.Expense, err error) {
+	const expensesDirName = "expenses"
+	expensesDir, err := os.Open(expensesDirName)
+	if err != nil {
+		return
+	}
 
+	defer func() {
+		_ = expensesDir.Close()
+	}()
+
+	const maximumDir = 10
+	files, err := expensesDir.ReadDir(maximumDir)
+	if err != nil {
+		return
+	}
+
+	const estimatedExpenses = 100
+	expense = make(business.Expense, 0, len(files)*estimatedExpenses)
+
+	for _, file := range files {
+		if file.IsDir() || !strings.HasSuffix(file.Name(), ".csv") {
+			continue
+		}
+
+		expenses, err := r.getExpense(ctx, path.Join(expensesDirName, file.Name()))
+		if err != nil {
+			return nil, err
+		}
+
+		expense = append(expense, expenses...)
+	}
+
+	return
+}
+
+func (r repository) GetExpenseFromFile(ctx context.Context) (expense business.Expense, err error) {
+	return r.getExpense(ctx, expensesFile)
+}
+
+func (r repository) getExpense(ctx context.Context, filename string) (expense business.Expense, err error) {
 	record := business.ExpenseRecord{}
 
 	const expectedRecords = 100
@@ -79,7 +121,7 @@ func (r repository) GetExpense(ctx context.Context) (expense business.Expense, e
 		return
 	}
 
-	err = r.readFile(ctx, expensesFile, lineParser)
+	err = r.readFile(ctx, filename, lineParser)
 	if err != nil {
 		return
 	}

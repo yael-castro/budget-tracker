@@ -16,7 +16,8 @@ type (
 
 	AmountRepositoryV2 interface {
 		GetBudget(context.Context) (Budget, error)
-		GetExpense(context.Context) (Expense, error)
+		GetExpenseFromDir(context.Context) (Expense, error)
+		GetExpenseFromFile(context.Context) (Expense, error)
 	}
 
 	FileRepository interface {
