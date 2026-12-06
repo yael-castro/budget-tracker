@@ -51,7 +51,7 @@ func (l reportLogic) ReportExpense(ctx context.Context) error {
 
 func (l reportLogic) saveExpenseReport(ctx context.Context, expense Expense, existsFile bool) error {
 	if !existsFile {
-		err := l.fileRepo.SaveExpense(ctx, expense)
+		err := l.fileRepo.SaveExpense(ctx, expense.Order())
 		if err != nil {
 			return err
 		}
@@ -62,7 +62,7 @@ func (l reportLogic) saveExpenseReport(ctx context.Context, expense Expense, exi
 		return err
 	}
 
-	return l.fileRepo.SaveExpense(ctx, expense)
+	return l.fileRepo.SaveExpense(ctx, expense.Order())
 }
 
 func (l reportLogic) getExpense(ctx context.Context) (Expense, bool, error) {
